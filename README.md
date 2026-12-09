@@ -62,6 +62,9 @@ Create `data/fresh_urls.csv` with columns `url,label` (1 = phishing from PhishTa
 ```bash
 python evaluate.py --urls data/fresh_urls.csv
 ```
+## System Architecture
+
+![Fake Website Detector Architecture](screenshots/architecture.png)
 
 ## 6. Pages
 `/` check a URL · `/analyze` result · `/about` team and method · `POST /api/analyze` JSON
