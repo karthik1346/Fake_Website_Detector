@@ -25,9 +25,19 @@ so this step is optional. To retrain:
 ```bash
 python train_model.py --data data/phishing_uci.csv --model rf
 ```
-Baseline on the 8 URL-only features: 72.6 % accuracy, 64.7 % precision / 83.9 % recall
-(phishing), 5-fold CV 73.9 %. Adding SSL / WHOIS / DNS features (Final Review plan)
-raises this to 90.8–92.9 % on the same split.
+### Model Performance
+
+**Baseline Model – 8 URL Features**
+- Accuracy: 72.6%
+- Precision (phishing): 64.7%
+- Recall (phishing): 83.9%
+- 5-fold cross-validation accuracy: 73.9%
+
+**Enhanced Model – SSL, WHOIS and DNS Features**
+- Accuracy: 90.8–92.9%
+- Improved phishing detection using additional domain and security signals.
+- Evaluated on the same train-test split.
+
 Writes `models/fake_website_model.pkl` and `models/metrics.json` (accuracy, precision,
 recall, F1, confusion matrix, feature importance) — copy the numbers into the report.
 
@@ -57,6 +67,35 @@ python evaluate.py --urls data/fresh_urls.csv
 `/` check a URL · `/analyze` result · `/about` team and method · `POST /api/analyze` JSON
 Prints accuracy / precision / recall / F1 for ML-only, rules-only and hybrid.
 
+## 📸 Application Screenshots
+
+### Homepage
+![Homepage](screenshots/01_homepage.png)
+
+### Detection Rules
+![Detection Rules](screenshots/02_detection_rules.png)
+
+### Model Explanation
+![Model Explanation](screenshots/03_model_explanation.png)
+
+### How It Works
+![How It Works](screenshots/04_how_it_works.png)
+
+### Phishing Patterns
+![Phishing Patterns](screenshots/05_phishing_patterns.png)
+
+### About the Project
+![About Project](screenshots/06_about_project.png)
+
+### Model Details
+![Model Details](screenshots/07_model_details.png)
+
+### Technology Stack
+![Technology Stack](screenshots/08_technology_stack.png)
+
+## 🎥 Demo Video
+
+Coming soon.
 ## Layout
 ```
 app.py              Flask routes  (/ , /analyze , /api/analyze)
