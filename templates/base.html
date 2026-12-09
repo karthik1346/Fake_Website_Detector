@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fake Website Detector{% endblock %}</title>
+  <meta name="description" content="Check any web address for phishing signs in real time — from the URL alone, without visiting the page.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <img src="{{ url_for('static', filename='mark.svg') }}" alt="" class="brand-mark" width="30" height="30">
+        <span>Fake Website <strong>Detector</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="{{ url_for('index') }}#how" >How it works</a>
+        <a href="{{ url_for('index') }}#rules">What it catches</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
+        <a href="{{ url_for('index') }}#check" class="nav-cta">Check a link</a>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <span>
+        <a href="{{ url_for('index') }}">Check a link</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="https://archive.ics.uci.edu/dataset/327/phishing+websites">Dataset</a>
+      </span>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About | Fake Website Detector{% endblock %}
+{% block content %}
+<section class="about-hero">
+  <div class="wrap">
+    <p class="eyebrow">About the project</p>
+    <h1 class="h-display">Built to judge<br>a link the way<br><em style="font-style:normal;color:var(--mint)">an analyst would</em></h1>
+    <p class="lead">Fake Website Detector is a project that flags phishing web addresses in real time — using nothing but the address itself. A check takes milliseconds, works before a site appears on any blacklist, and never exposes you to the suspicious server.</p>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap about-grid">
+    <h2 class="h-section">The problem</h2>
+    <div>
+      <p>Phishing sites imitate banks, e-mail providers and payment services to steal credentials. Blacklists such as PhishTank and Google Safe Browsing only protect against sites that have already been reported, while most phishing domains live for less than a day. Users cannot reliably spot a fake by eye.</p>
+      <p>The goal is a tool that judges a link from its structure — the way a security analyst would — and explains its reasoning so that the verdict teaches something.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap">
+    <h2 class="h-section" style="margin-bottom:24px">How the detector decides</h2>
+    <div class="pipeline">
+      <div class="pipe-step"><span class="pipe-tag">Features</span><p>Eight URL and domain signals from the UCI Phishing Websites dataset — IP host, length, shortener, “@”, double-slash redirect, hyphenated domain, sub-domain depth, HTTPS token — encoded 1 (legitimate), 0 (suspicious) or −1 (phishing).</p></div>
+      <div class="pipe-step"><span class="pipe-tag">Model</span><p>A Random Forest trained on 11,055 labelled sites turns the feature vector into a phishing probability.</p></div>
+      <div class="pipe-step"><span class="pipe-tag">Rules</span><p>Seven deterministic checks catch well-known tricks and a watchlist scans for words such as <em>login</em>, <em>verify</em>, <em>bank</em> and <em>payment</em>.</p></div>
+      <div class="pipe-step"><span class="pipe-tag">Verdict</span><p>Risk = 70 % model + 30 % rules, with overrides for strong indicator combinations. 50 % or above is reported as potentially fake, and every warning is shown.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap">
+    <h2 class="h-section" style="margin-bottom:24px">Maintained by</h2>
+    <ul class="team">
+      <li><span class="avatar" aria-hidden="true">KK</span><div><strong>K. C. Karthik</strong><span class="team-meta">23BCE0102 · B.Tech CSE</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap about-grid">
+    <h2 class="h-section">Built with</h2>
+    <div>
+      <p class="stack">Python · scikit-learn · pandas · Flask · Jinja · Sora / Inter / JetBrains Mono</p>
+      <p>Dataset: R. M. Mohammad, L. McCluskey and F. Thabtah, <em>Phishing Websites Data Set</em>, UCI Machine Learning Repository, 2015.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap about-grid">
+    <h2 class="h-section">What it is — and isn’t</h2>
+    <div>
+      <p>This is a decision-support prototype and research testbed. A “likely legitimate” verdict means no known phishing pattern was found in the address, not that the site is safe. It is not a replacement for browser protection or an enterprise web filter.</p>
+      <p style="margin-top:20px"><a href="{{ url_for('index') }}" class="btn btn-mint">Check a link</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

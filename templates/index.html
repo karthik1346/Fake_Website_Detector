@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" id="check">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Real-time phishing check</p>
+      <h1 class="h-display">Fake<br>website<br><em>detector</em></h1>
+      <p class="hero-sub">Paste any link. In under a second you get a verdict, a risk score and the exact reasons — judged from the address alone, so the suspicious page is never opened.</p>
+
+      <form action="{{ url_for('analyze') }}" method="post" id="check-form" class="check-card" novalidate>
+        <div class="field">
+          <label for="url-input">Web address to check</label>
+          <div class="check-row">
+            <input type="text" id="url-input" name="url" value="{{ url or '' }}"
+                   placeholder="https://example.com/login" autocomplete="off" autocorrect="off"
+                   autocapitalize="none" spellcheck="false" aria-describedby="url-error"
+                   {% if error %}aria-invalid="true"{% endif %} autofocus>
+            <button type="submit" class="btn btn-mint">Check this address</button>
+          </div>
+          <span class="field-err{% if error %} show{% endif %}" id="url-error" role="alert" aria-live="polite">
+            {{ error or 'Enter a website address to check.' }}
+          </span>
+        </div>
+        <ul class="examples" aria-label="Example addresses">
+          <li><button type="button" class="eg-btn" data-url="http://secure-login.paypa1.com/verify?user=john">secure-login.paypa1.com/verify</button></li>
+          <li><button type="button" class="eg-btn" data-url="http://192.168.4.21/secure-login">192.168.4.21/secure-login</button></li>
+          <li><button type="button" class="eg-btn" data-url="http://google.com@evil-site.net/account">google.com@evil-site.net</button></li>
+          <li><button type="button" class="eg-btn" data-url="https://www.vit.ac.in">www.vit.ac.in</button></li>
+        </ul>
+      </form>
+      <p class="trust"><span>No page fetch</span><span>Nothing stored</span><span>Explains every verdict</span><span>Under one second</span></p>
+    </div>
+
+    <div class="panel" aria-hidden="true">
+      <span class="panel-badge">!</span>
+      <div class="panel-top"><span>Sample result</span><span>secure-login.paypa1.com</span></div>
+      <div class="url-display"><span class="tok sus"><span class="tok-text">http://</span><span class="tok-lbl">no HTTPS</span></span><span class="tok sus"><span class="tok-text">secure-login</span><span class="tok-lbl">hyphen and keyword</span></span><span class="tok"><span class="tok-text">.paypa1.com</span></span><span class="tok sus"><span class="tok-text">/verify</span><span class="tok-lbl">keyword</span></span></div>
+      <div class="verdict v-phish">Potentially fake / phishing</div>
+      <div class="bar-track"><div class="bar-fill fill-red" style="--pct: 80%"></div><div class="bar-tick"></div></div>
+      <div class="bar-axes"><span>0 — legitimate</span><span>risk 80 / 100</span><span>100 — phishing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="threats">
+  <div class="wrap threat-grid">
+    <article class="threat">
+      <div class="thumb"><div class="mock"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ln">http://<span class="hi">secure-login</span>.paypa1.com/verify</span><span class="ln">→ hyphen and keyword</span></div></div>
+      <div class="threat-body"><h3>Look-alike domains</h3><p>Brand words joined with hyphens, digits swapped for letters.</p></div>
+    </article>
+    <article class="threat">
+      <div class="thumb"><div class="mock"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ln">http://<span class="hi">192.168.4.21</span>/secure-login</span><span class="ln">→ raw IP address</span></div></div>
+      <div class="threat-body"><h3>Raw IP hosts</h3><p>Real services almost never send you to a bare IP address.</p></div>
+    </article>
+    <article class="threat">
+      <div class="thumb"><div class="mock"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ln">http://<span class="hi">google.com@</span>evil-site.net</span><span class="ln">→ '@' redirect</span></div></div>
+      <div class="threat-body"><h3>“@” redirection</h3><p>Browsers drop everything before the “@” — the real destination hides after it.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="feature" id="how">
+  <div class="wrap feature-grid">
+    <div>
+      <p class="eyebrow">Why it works</p>
+      <h2 class="h-section">Where speed meets<br>explainability</h2>
+      <p class="lead-copy">Two independent opinions, one clear answer. A machine-learning model recognises the shape of phishing addresses; a rule engine catches the classic tricks. We blend both and show you the reasoning.</p>
+      <ul class="check-list">
+        <li>8 URL and domain signals per address</li>
+        <li>Random Forest trained on 11,055 known sites</li>
+        <li>7 security rules that explain themselves</li>
+        <li>Keyword watchlist — login, verify, bank, wallet…</li>
+        <li>70 % model + 30 % rules, with overrides</li>
+        <li>Verdict in under one second, nothing stored</li>
+      </ul>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="panel-top"><span>Sample result</span><span>www.vit.ac.in</span></div>
+      <div class="url-display"><span class="tok"><span class="tok-text">https://www.vit.ac.in</span></span></div>
+      <div class="verdict v-legit" style="background:#E8F5EE;color:#1B7F4B;font-size:15px;margin:8px 0 12px">Likely legitimate</div>
+      <div class="bar-track"><div class="bar-fill" style="--pct: 1%; background:#1B7F4B"></div><div class="bar-tick"></div></div>
+      <div class="bar-axes"><span>0 — legitimate</span><span>risk 0 / 100</span><span>100 — phishing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="services-inner">
+      <div class="services-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h-section">Three steps from<br>paste to verdict</h2>
+      </div>
+      <div class="cards-3">
+        <div class="card"><span class="card-num">1</span><h3>Read the address</h3><p>The link is split into scheme, host, path and query. Eight structural features are measured — host type, length, sub-domain depth, hyphens, “@” and more.</p></div>
+        <div class="card"><span class="card-num">2</span><h3>Score it two ways</h3><p>A Random Forest returns a phishing probability. In parallel, seven deterministic rules and a keyword watchlist flag known attack patterns.</p></div>
+        <div class="card"><span class="card-num">3</span><h3>Combine and explain</h3><p>Risk = 70 % model + 30 % rules, with overrides for strong indicators. 50 % or above is flagged, and every warning is written in plain English.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What it catches</p>
+      <h2 class="h-section">The tricks phishing<br>links rely on</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rule"><span class="rule-code">192.0.2.7</span><div><strong>IP address instead of a domain</strong><span>Legitimate services almost never expose a raw IP to users.</span></div></div>
+      <div class="rule"><span class="rule-code">user@host</span><div><strong>“@” redirection</strong><span>Browsers ignore everything before the “@”, hiding the real destination.</span></div></div>
+      <div class="rule"><span class="rule-code">secure-bank</span><div><strong>Hyphenated look-alike domains</strong><span>Brand names joined with hyphens to mimic a real site.</span></div></div>
+      <div class="rule"><span class="rule-code">a.b.c.d.tld</span><div><strong>Nested sub-domains</strong><span>Brand names buried inside long sub-domain chains.</span></div></div>
+      <div class="rule"><span class="rule-code">http://</span><div><strong>Unencrypted connections</strong><span>No TLS — a weak but useful indicator.</span></div></div>
+      <div class="rule"><span class="rule-code">bit.ly/…</span><div><strong>URL shorteners</strong><span>The destination is hidden until you click.</span></div></div>
+      <div class="rule"><span class="rule-code">site.com//…</span><div><strong>Double-slash redirects</strong><span>A classic open-redirect pattern.</span></div></div>
+      <div class="rule"><span class="rule-code">/verify</span><div><strong>Credential-harvest keywords</strong><span>login, verify, account, bank, payment, wallet …</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Got a link you’re not sure about?</h2><p>Paste it above — the page is never opened, and nothing you check is stored.</p></div>
+      <a href="#check" class="btn">Check a link</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('.eg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = document.getElementById('url-input');
+      input.value = btn.dataset.url; input.focus();
+      document.getElementById('url-error').classList.remove('show');
+      input.removeAttribute('aria-invalid');
+    });
+  });
+  document.getElementById('check-form').addEventListener('submit', function (e) {
+    var input = document.getElementById('url-input'), err = document.getElementById('url-error');
+    if (!input.value.trim()) {
+      e.preventDefault();
+      err.textContent = 'Enter a website address to check.';
+      input.setAttribute('aria-invalid', 'true'); err.classList.add('show'); input.focus();
+    } else { input.removeAttribute('aria-invalid'); err.classList.remove('show'); }
+  });
+  document.getElementById('url-input').addEventListener('input', function () {
+    this.removeAttribute('aria-invalid');
+    document.getElementById('url-error').classList.remove('show');
+  });
+</script>
+{% endblock %}

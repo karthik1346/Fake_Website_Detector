@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ r.verdict }} | Fake Website Detector{% endblock %}
+{% block content %}
+{%- set fill = 'fill-red' if r.is_phishing else 'fill-green' -%}
+{%- set score = r.risk_score | round(0) | int -%}
+<main class="wrap-narrow {{ '' if r.is_phishing else 'v-ok' }}">
+  <div class="page-head">
+    <a href="{{ url_for('index') }}" class="back">← Check another address</a>
+    <p class="url-eyebrow">Address checked</p>
+    <div class="url-display" aria-label="{{ r.url }}">{% for seg in url_segments %}<span class="tok{% if seg.suspicious %} sus{% endif %}"><span class="tok-text">{{ seg.text }}</span>{% if seg.suspicious %}<span class="tok-lbl">{{ seg.label }}</span>{% endif %}</span>{% endfor %}</div>
+    <div class="verdict {{ 'v-phish' if r.is_phishing else 'v-legit' }}" role="status">{{ r.verdict }}</div>
+  </div>
+
+  <section class="score-grid" aria-label="Risk scores">
+    <div class="score-card">
+      <span class="lbl">Overall risk</span>
+      <p class="num">{{ score }}<small> / 100</small></p>
+      <div class="bar-track" role="progressbar" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100" aria-label="Risk score {{ r.risk_score }} out of 100">
+        <div class="bar-fill {{ fill }}" style="--pct: {{ r.risk_score }}%"></div>
+        <div class="bar-tick" aria-hidden="true" title="Decision boundary at 50"></div>
+      </div>
+      <div class="bar-axes" aria-hidden="true"><span>0 — legitimate</span><span>50</span><span>100 — phishing</span></div>
+    </div>
+    <div class="score-card">
+      <span class="lbl">Model</span>
+      <p class="num">{{ r.ml_risk | round(0) | int }}</p>
+      <div class="sub-track"><div class="sub-fill {{ fill }}" style="--pct: {{ r.ml_risk }}%"></div></div>
+    </div>
+    <div class="score-card">
+      <span class="lbl">Rules</span>
+      <p class="num">{{ r.rule_score | round(0) | int }}</p>
+      <div class="sub-track"><div class="sub-fill {{ fill }}" style="--pct: {{ r.rule_score }}%"></div></div>
+    </div>
+  </section>
+  <p class="blend-note">Final score = 70 % model + 30 % rules, then override thresholds.</p>
+
+  <section aria-label="Why it was flagged">
+    {% if r.warnings %}
+    <h2 class="sec-h">Why it was flagged</h2>
+    <ul class="warn-list">
+      {% for w in r.warnings %}<li>{{ w }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <h2 class="sec-h">No security rules were triggered</h2>
+    <ul class="warn-list">
+      <li>None of the known phishing patterns were found in this address. The score comes from the machine-learning model alone.</li>
+    </ul>
+    {% endif %}
+    {% if r.overrides_applied %}
+    <p class="override" role="note">Strong-indicator override: {{ r.overrides_applied | join('; ') }}. Score raised to its minimum for this pattern.</p>
+    {% endif %}
+  </section>
+
+  <details class="feat-details">
+    <summary class="feat-sum">Feature values sent to the model</summary>
+    <table class="feat-table" aria-label="Feature vector">
+      <thead><tr><th scope="col">Feature</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        {% for name, val in r.feature_vector.items() %}
+        <tr><td><span class="feat-name">{{ name }}</span></td><td><span class="fv {% if val == 1 %}fv-n{% elif val == 0 %}fv-z{% else %}fv-p{% endif %}">{{ '−1' if val == -1 else val }}</span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="feat-key">1 = legitimate signal · 0 = suspicious · −1 = phishing signal (UCI dataset convention)</p>
+  </details>
+
+  <div class="back-row">
+    <a href="{{ url_for('index') }}" class="btn btn-mint">Check another address</a>
+    <a href="{{ url_for('about') }}" class="btn btn-ghost">How the detector decides</a>
+  </div>
+</main>
+{% endblock %}

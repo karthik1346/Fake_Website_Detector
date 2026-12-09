@@ -1,0 +1,30 @@
+{
+  "model": "rf",
+  "n_train": 8844,
+  "n_test": 2211,
+  "accuracy": 0.7246,
+  "precision_phishing": 0.6466,
+  "recall_phishing": 0.8347,
+  "f1_phishing": 0.7287,
+  "cv_accuracy_mean": 0.7385,
+  "confusion_matrix": [
+    [
+      818,
+      162
+    ],
+    [
+      447,
+      784
+    ]
+  ],
+  "feature_importance": {
+    "having_Sub_Domain": 0.4476,
+    "Prefix_Suffix": 0.3644,
+    "having_IP_Address": 0.0472,
+    "URL_Length": 0.044,
+    "Shortining_Service": 0.0294,
+    "having_At_Symbol": 0.0267,
+    "double_slash_redirecting": 0.0231,
+    "HTTPS_token": 0.0176
+  }
+}
