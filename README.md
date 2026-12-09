@@ -96,9 +96,13 @@ Prints accuracy / precision / recall / F1 for ML-only, rules-only and hybrid.
 ### Technology Stack
 ![Technology Stack](screenshots/08_technology_stack.png)
 
-## 🎥 Demo Video
+## 🎥 Project Demo Video
 
-Coming soon.
+Watch the complete working demo of the Fake Website Detector:
+
+[▶ Watch Fake Website Detector Demo](https://drive.google.com/file/d/1249gpF-6O5FOxRL0ZBjwWBQqhDliyZDF/view?usp=sharing)
+
+The demo covers the application homepage, URL submission, and detection results.
 ## Layout
 ```
 app.py              Flask routes  (/ , /analyze , /api/analyze)
